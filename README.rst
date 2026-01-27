@@ -6,10 +6,11 @@ Lint
 :Released: 2022-06-19
 
 
-Runs Python linters on specified files, or if no files are specified, all 
-interesting Python files in the current directory and all sub-directories.
-The process is under control of a settings file that specifies which Python 
-files are uninteresting and which warnings should be shown.
+Runs *Ruff* (a Python linter) on specified files, or if no files are specified, 
+all interesting Python files in the current directory and all sub-directories.
+The files that contain lint nits are opened in *Vim*.  The process is under 
+control of a settings file that specifies which Python files are uninteresting 
+and which warnings should be shown.
 
 
 Usage
