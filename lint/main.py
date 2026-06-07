@@ -19,7 +19,7 @@ Key mappings:
 """
 
 # Imports {{{1
-from inform import Error, display, done, terminate
+from inform import Error, done, terminate
 from shlib import Run, set_prefs
 from docopt import docopt
 from tempfile import NamedTemporaryFile
@@ -65,7 +65,6 @@ def main():
     cmdline = docopt(__doc__, version=f"{__version__} ({__released__})")
     paths = cmdline["<file>"]
 
-    exit_status = 0
     try:
         lint_cmd = ["ruff", "check"] + paths
         env = dict(RUFF_FORMAT="json", RUFF_OUTPUT_FORMAT="json")
