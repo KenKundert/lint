@@ -2,8 +2,8 @@ Lint
 =====
 
 :Author: Ken Kundert
-:Version: 0.0.0
-:Released: 2022-06-19
+:Version: 1.0
+:Released: 2026-06-07
 
 
 Runs *Ruff* (a Python linter) on specified files, or if no files are specified, 
@@ -20,61 +20,31 @@ Usage
 
 Options:
 
--e, --edit        Use vim (rather than default).
--v, --verbose     Use gvim (rather than default).
+-s, --summarize     summarize the errors without opening editor
 
-If ``--edit`` is specified, the Python files are edited in ‘quickfix’ mode with 
-the following tailored keymaps::
+The Python files with nits are edited in Vim ‘quickfix’ mode with the following 
+tailored keymaps:
 
-    ctrl-n, :cn    move to next nit
-    ctrl-p, :cp    move to previous nit
+Key mappings::
 
-If ``--verbose`` is specified, the actual nits in each file are shown.
-
-Otherwise the number of nits in each file is shown.
-
-The program terminates with an exit status of 1 if any nits were found.
+    ❬C-n❭  move quickly to next nit
+    ❬C-p❭  move quickly to previous nit
+    S      save any changes and quit
+    Q      quit without saving
 
 
 Configuration
 -------------
 
-A NestedText configuration file must exist at ~/.config/lint/settings.nt with
-the following structure::
+Add the following to your pyproject.toml file::
 
-    files:
-        include:
-            - *.py
-        exclude:
-            - *.*.py
-            - *-*.py
-            - test_*.py
-            - *Lextab.py
-            - *Parsetab.py
+    [tool.ruff]
+    exclude = [".tox", "doc", ".diffs"]
 
-    ignore rules:
-        all files:
-            - C901
-            - E116
-            - E131 — continuation line unaligned for hanging indent
-        ~/src/verif/mim2/generators/inform.py:
-            - E231 — missing whitespace
-            - E272 — multiple spaces before keyword
-        ~/src/verif/mim2/generators/messenger.py:
-            - W0611 — imported but unused
-            - W0404 — redefinition of unused
-        ~/src/verif/mim2/generators/quantity.py:
-            - W0611 — imported but unused
-        ~/src/verif/mim2/generators/params.py:
-            - E201 — whitespace after
-            - E202 — whitespace before
-            - E272 — multiple spaces before keyword
+    [tool.ruff.lint]
+    select = ["F"]
+    ignore = []
 
-The first section, *files*, defines the interesting and uninteresting file 
-names.
-
-The second section defines which rules to ignore.  The rules must contain 
-a *pylama* code and may be optionally be followed with text which is ignored.  
-The ``all files`` sub-section is required and contains the default rules to 
-ignore.  It may be followed with sub-sections for individual files, which must 
-be specified using absolute paths.
+    [tool.ruff.lint.per-file-ignores]
+    "nestedtext/__init__.py" = ["F401"]
+    "examples/parametrize_from_file/test_misc.py" = ["F401"]
