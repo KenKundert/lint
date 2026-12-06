@@ -11,5 +11,5 @@ dependencies = ["docopt", "inform", "shlib", "ruff"]
 lint = "lint.main:main"
 
 [build-system]
-requires = ["flit_core >=2,<4"]
+requires = ["flit_core >=2"]
 build-backend = "flit_core.buildapi"
